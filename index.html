@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#120C08" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23120C08'/%3E%3Ccircle cx='18' cy='18' r='14' fill='none' stroke='%23C9A258' stroke-width='1.5'/%3E%3Cpath d='M18 8c-2 4.2-5.5 6.8-5.5 11.4 0 3.2 2.4 5.8 5.5 5.8s5.5-2.6 5.5-5.8C23.5 14.8 20 12.2 18 8z' fill='%23C9A258'/%3E%3C/svg%3E"
+  />
+  <title>Zafran &amp; Ember — Contemporary Hearth &amp; Heritage Kitchen</title>
+  <meta
+    name="description"
+    content="Experience Zafran & Ember: wood-fired contemporary Indian fine dining in Kala Ghoda, Mumbai. Explore our seasonal menu, chef's specials, gallery, and reserve your table online."
+  />
+
+  <!-- Preload critical hero plate image for fast LCP -->
+  <link rel="preload" as="image" href="assets/hero-plate.webp" type="image/webp" fetchpriority="high" />
+
+  <!-- Editorial serif & refined geometric sans from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle tactile grain layer -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal top scroll progress rule -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#hero" class="brand" aria-label="Zafran & Ember home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+            <path d="M18 6.5C15.8 11.2 11.5 14 11.5 19.6C11.5 23.4 14.4 26.5 18 26.5C21.6 26.5 24.5 23.4 24.5 19.6C24.5 14 20.2 11.2 18 6.5Z" stroke="currentColor" stroke-width="1.1" />
+            <path d="M18 14C16.9 16.4 15.2 18 15.2 20.4C15.2 22 16.4 23.3 18 23.3C19.6 23.3 20.8 22 20.8 20.4C20.8 18 19.1 16.4 18 14Z" fill="currentColor" opacity="0.8" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Zafran &amp; Ember</span>
+          <span class="brand-sub">Hearth &amp; Kitchen</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#story" class="nav-link">Philosophy</a>
+        <a href="#specials" class="nav-link">Chef's Specials</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#visit" class="nav-link">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#reserve" class="btn btn-gold-outline btn-sm header-cta">Reserve</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-backdrop" id="drawerBackdrop"></div>
+    <nav class="mobile-drawer-panel" aria-label="Mobile navigation">
+      <div class="mobile-drawer-top">
+        <span class="drawer-label">Navigation</span>
+        <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#story" class="mobile-nav-link"><span>01</span> Philosophy</a>
+        <a href="#specials" class="mobile-nav-link"><span>02</span> Chef's Specials</a>
+        <a href="#menu" class="mobile-nav-link"><span>03</span> Menu &amp; Prices</a>
+        <a href="#gallery" class="mobile-nav-link"><span>04</span> Gallery</a>
+        <a href="#visit" class="mobile-nav-link"><span>05</span> Hours &amp; Location</a>
+      </div>
+      <div class="mobile-drawer-footer">
+        <a href="#reserve" class="btn btn-gold btn-block mobile-nav-cta">Reserve a Table</a>
+        <p class="drawer-meta">Tue &ndash; Sun &middot; Lunch &amp; Dinner</p>
+        <p class="drawer-meta">Closed Mondays &middot; Kala Ghoda, Mumbai</p>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. CINEMATIC HERO WITH 3D ROTATING PLATE -->
+    <section class="hero" id="hero">
+      <div class="hero-ambient hero-ambient-1" aria-hidden="true"></div>
+      <div class="hero-ambient hero-ambient-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Kala Ghoda &middot; Mumbai &middot; Est. 2019</p>
+          <h1 class="hero-title">
+            Fire, Saffron<br />
+            <em>&amp; Quiet Luxury</em>
+          </h1>
+          <p class="hero-lead">
+            An intimate wood-fired dining room where heritage Indian spices meet contemporary
+            technique &mdash; served beneath warm brass candlelight on dark walnut tables.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#reserve" class="btn btn-gold">Reserve a Table</a>
+            <a href="#menu" class="btn-link">
+              <span>Explore Menu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-notes">
+            <div class="hero-note">
+              <span class="note-label">Tasting Menu</span>
+              <span class="note-value">7 Courses &middot; &#8377;3,600</span>
+            </div>
+            <div class="note-divider" aria-hidden="true"></div>
+            <div class="hero-note">
+              <span class="note-label">Dinner Service</span>
+              <span class="note-value">7:00 PM &ndash; 11:30 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D-Style Rotating Food Plate Stage -->
+        <div class="hero-stage-wrap" id="heroStageWrap">
+          <div class="plate-orbit plate-orbit-outer" aria-hidden="true"></div>
+          <div class="plate-orbit plate-orbit-inner" aria-hidden="true"></div>
+
+          <div class="plate-3d-viewport" id="plateViewport">
+            <div class="plate-shadow" id="plateShadow" aria-hidden="true"></div>
+            <div class="plate-rim-glow" id="plateGlow" aria-hidden="true"></div>
+            <div class="plate-3d-assembly" id="plateAssembly">
+              <img
+                src="assets/hero-plate.webp"
+                alt="Signature spice-crusted lamb medallions over velvety saffron emulsion on a dark gold-rimmed ceramic plate"
+                class="plate-image"
+                id="plateImage"
+                width="780"
+                height="780"
+                fetchpriority="high"
+                decoding="sync"
+              />
+              <div class="plate-specular" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="plate-caption">
+            <span class="plate-caption-line" aria-hidden="true"></span>
+            <p>
+              <strong>Chef's Signature Plate</strong>
+              <span>Charred Lamb &amp; Kashmiri Saffron Emulsion</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-cue" aria-label="Scroll to philosophy section">
+        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+      </a>
+    </section>
+
+    <!-- 2. PHILOSOPHY & SCROLL-ZOOM INTERIOR -->
+    <section class="story section-pad" id="story">
+      <div class="container story-grid">
+        <div class="story-media-wrap reveal">
+          <div class="story-frame" data-scroll-zoom>
+            <img
+              src="assets/story-interior.webp"
+              alt="Candlelit dining room at Zafran & Ember featuring dark walnut arches, antique brass lamps, and cream linen tables"
+              loading="lazy"
+              decoding="async"
+              width="1080"
+              height="810"
+            />
+          </div>
+          <div class="story-frame-caption">
+            <span>The Main Dining Room</span>
+            <span>42 Seats &middot; 1 Private Alcove</span>
+          </div>
+        </div>
+
+        <div class="story-content reveal reveal-delay-1">
+          <p class="eyebrow">Our Philosophy</p>
+          <h2 class="section-title">Slow smoke,<br /><em>honest provenance.</em></h2>
+          <p class="body-copy">
+            Every evening begins before sunset with tamarind wood embers glowing inside our brick
+            hearth. Our kitchen honors centuries-old regional techniques while keeping every plate
+            focused, restrained, and deeply aromatic.
+          </p>
+          <p class="body-copy muted">
+            From hand-harvested Pampore saffron and coastal Malabar peppercorns to small-batch
+            heirloom produce from Maharashtra farms, each ingredient earns its place beside the
+            flame.
+          </p>
+
+          <div class="story-metrics">
+            <div class="metric">
+              <span class="metric-num">14<small>hr</small></span>
+              <span class="metric-label">Slow-braised jus &amp; reductions</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">32</span>
+              <span class="metric-label">Single-origin whole spices</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">42</span>
+              <span class="metric-label">Intimate candlelit covers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHEF'S SPECIALS -->
+    <section class="specials section-pad" id="specials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">From the Hearth</p>
+            <h2 class="section-title">Chef's <em>Specials</em></h2>
+          </div>
+          <p class="section-intro">
+            Four limited-batch creations prepared each evening over live tamarind wood and
+            finished tableside with warm spiced emulsions.
+          </p>
+        </div>
+
+        <div class="specials-grid">
+          <!-- Special 1 -->
+          <article class="special-card reveal">
+            <div class="special-media" data-scroll-zoom>
+              <img
+                src="assets/special-lamb.webp"
+                alt="Smoked braised lamb shank glazed in dark tamarind-saffron jus over silky parsnip puree"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="675"
+              />
+              <span class="special-index">01</span>
+            </div>
+            <div class="special-body">
+              <div class="special-meta-row">
+                <span class="dish-tag">Hearth Signature</span>
+                <span class="dish-price">&#8377;1,850</span>
+              </div>
+              <h3 class="special-name">Ember-Braised Lamb Shank</h3>
+              <p class="special-desc">
+                Fourteen-hour slow-cooked lamb glazed in dark tamarind &amp; saffron jus, silky
+                roasted parsnip mash, charred rosemary, and ruby pomegranate pearls.
+              </p>
+              <div class="special-foot">
+                <span class="diet-marker non-veg">Non-Vegetarian</span>
+                <a href="#reserve" class="text-action" data-prefill-dish="Ember-Braised Lamb Shank">Request for table &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Special 2 -->
+          <article class="special-card reveal reveal-delay-1">
+            <div class="special-media" data-scroll-zoom>
+              <img
+                src="assets/special-lobster.webp"
+                alt="Charcoal-grilled Malabar butter-poached lobster tail in saffron coconut bisque"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="675"
+              />
+              <span class="special-index">02</span>
+            </div>
+            <div class="special-body">
+              <div class="special-meta-row">
+                <span class="dish-tag">Coastal Catch</span>
+                <span class="dish-price">&#8377;2,450</span>
+              </div>
+              <h3 class="special-name">Malabar Butter Lobster Tail</h3>
+              <p class="special-desc">
+                Charcoal-kissed Arabian Sea lobster basted with cultured ghee and cracked Tellicherry
+                pepper, saffron coconut velout&eacute;, crispy curry leaves, and charred Meyer lemon.
+              </p>
+              <div class="special-foot">
+                <span class="diet-marker non-veg">Seafood</span>
+                <a href="#reserve" class="text-action" data-prefill-dish="Malabar Butter Lobster Tail">Request for table &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Special 3 -->
+          <article class="special-card reveal">
+            <div class="special-media" data-scroll-zoom>
+              <img
+                src="assets/special-burrata.webp"
+                alt="Wood-fired smoked burrata with caramelized spiced figs, crispy lotus root, and saffron truffle honey"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="675"
+              />
+              <span class="special-index">03</span>
+            </div>
+            <div class="special-body">
+              <div class="special-meta-row">
+                <span class="dish-tag">Artisanal Small Plate</span>
+                <span class="dish-price">&#8377;980</span>
+              </div>
+              <h3 class="special-name">Smoked Malai Burrata &amp; Figs</h3>
+              <p class="special-desc">
+                Clove-smoked house burrata paired with caramelized heirloom figs, crisp golden lotus
+                root wafers, crushed Iranian pistachios, and saffron truffle honey.
+              </p>
+              <div class="special-foot">
+                <span class="diet-marker veg">Vegetarian</span>
+                <a href="#reserve" class="text-action" data-prefill-dish="Smoked Malai Burrata & Figs">Request for table &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Special 4 -->
+          <article class="special-card reveal reveal-delay-1">
+            <div class="special-media" data-scroll-zoom>
+              <img
+                src="assets/special-dessert.webp"
+                alt="Dark chocolate and saffron pistachio ganache dome with warm golden cardamom caramel"
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="675"
+              />
+              <span class="special-index">04</span>
+            </div>
+            <div class="special-body">
+              <div class="special-meta-row">
+                <span class="dish-tag">Final Act</span>
+                <span class="dish-price">&#8377;760</span>
+              </div>
+              <h3 class="special-name">Noir Chocolate &amp; Saffron Dome</h3>
+              <p class="special-desc">
+                Single-origin 72% Idukki cacao shell encasing saffron pistachio mousse, poured
+                tableside with warm green-cardamom salted caramel and edible gold leaf.
+              </p>
+              <div class="special-foot">
+                <span class="diet-marker veg">Vegetarian</span>
+                <a href="#reserve" class="text-action" data-prefill-dish="Noir Chocolate & Saffron Dome">Request for table &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE MENU WITH PRICES (WARM CREAM EDITORIAL BAND) -->
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="menu-head reveal">
+          <div>
+            <p class="eyebrow eyebrow-dark">Seasonal Tasting Sheet</p>
+            <h2 class="section-title section-title-dark">The Evening <em>Menu</em></h2>
+          </div>
+          <div class="menu-controls">
+            <label class="veg-toggle" for="vegFilter">
+              <input type="checkbox" id="vegFilter" />
+              <span class="veg-switch" aria-hidden="true"></span>
+              <span class="veg-label">Vegetarian only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="menu-tabs-wrap">
+          <div class="menu-tabs" role="tablist" aria-label="Menu categories" id="menuTabs">
+            <button type="button" class="menu-tab active" role="tab" aria-selected="true" data-category="starters">
+              Small Plates
+            </button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="mains">
+              Wood-Fired Mains
+            </button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="breads">
+              Breads &amp; Rice
+            </button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="desserts">
+              Desserts
+            </button>
+            <button type="button" class="menu-tab" role="tab" aria-selected="false" data-category="elixirs">
+              Bar &amp; Elixirs
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu List -->
+        <div class="menu-sheet" id="menuSheet" role="tabpanel" aria-live="polite"></div>
+
+        <div class="menu-footnote">
+          <p>
+            Sample menu &amp; prices displayed in INR (&#8377;), exclusive of applicable taxes.
+            Please inform your server of any allergies or dietary preferences.
+          </p>
+          <a href="#reserve" class="btn btn-dark-outline">Book a Table for Dinner</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL PHOTO GALLERY -->
+    <section class="gallery-section section-pad" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Atmosphere &amp; Craft</p>
+            <h2 class="section-title">Inside <em>Zafran &amp; Ember</em></h2>
+          </div>
+          <p class="section-intro">
+            Candlelit corners, sculpted ceramic plating, and the warmth of open embers. Select any
+            frame to inspect closely.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item g-tall reveal" data-index="0" tabindex="0" role="button" aria-label="Open photo: Brass arches and candlelit booths">
+            <img src="assets/gallery-arch.webp" alt="Fluted dark walnut arch with warm antique brass pendant lamp above velvet dining booth" loading="lazy" decoding="async" width="645" height="794" />
+            <figcaption><span>Fluted Walnut Arch</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item g-wide reveal reveal-delay-1" data-index="1" tabindex="0" role="button" aria-label="Open photo: Ember-braised lamb close-up">
+            <img src="assets/gallery-lamb-detail.webp" alt="Close-up of glazed braised lamb shank with pomegranate pearls and gold leaf" loading="lazy" decoding="async" width="760" height="571" />
+            <figcaption><span>Tamarind-Saffron Glaze</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item g-wide reveal" data-index="2" tabindex="0" role="button" aria-label="Open photo: Malabar butter lobster close-up">
+            <img src="assets/gallery-lobster-detail.webp" alt="Macro detail of charcoal-grilled Malabar lobster tail with saffron oil droplets" loading="lazy" decoding="async" width="726" height="622" />
+            <figcaption><span>Charred Malabar Lobster</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item g-tall reveal reveal-delay-1" data-index="3" tabindex="0" role="button" aria-label="Open photo: Warm cardamom caramel pour">
+            <img src="assets/gallery-pour.webp" alt="Warm golden cardamom caramel pouring onto dark chocolate ganache dome with gold leaf" loading="lazy" decoding="async" width="634" height="777" />
+            <figcaption><span>Tableside Caramel Pour</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item g-span-2 reveal" data-index="4" tabindex="0" role="button" aria-label="Open photo: Evening dining room">
+            <img src="assets/story-interior.webp" alt="Wide view of Zafran & Ember candlelit dining room at evening service" loading="lazy" decoding="async" width="1080" height="810" />
+            <figcaption><span>Evening Service &middot; Main Room</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item g-span-2 reveal reveal-delay-1" data-index="5" tabindex="0" role="button" aria-label="Open photo: Smoked burrata and heirloom figs">
+            <img src="assets/special-burrata.webp" alt="Smoked artisanal burrata surrounded by roasted figs, lotus crisps, and pistachio" loading="lazy" decoding="async" width="900" height="675" />
+            <figcaption><span>Smoked Burrata &amp; Heirloom Figs</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TABLE BOOKING, OPENING HOURS & LOCATION MAP -->
+    <section class="visit-section section-pad" id="visit">
+      <div class="container visit-grid">
+        <!-- Reservation Card -->
+        <div class="reserve-panel reveal" id="reserve">
+          <p class="eyebrow">Reservations</p>
+          <h2 class="section-title">Reserve a <em>Table</em></h2>
+          <p class="reserve-subtitle">
+            For parties larger than 8 or private alcove dining, reach us directly via WhatsApp.
+          </p>
+
+          <form id="reservationForm" class="reserve-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guestName">Full Name</label>
+                <input type="text" id="guestName" name="guestName" placeholder="e.g. Aarav Mehta" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="guestPhone">Phone / WhatsApp</label>
+                <input type="tel" id="guestPhone" name="guestPhone" placeholder="+91 98200 00000" required autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-row form-row-3">
+              <div class="form-group">
+                <label for="resDate">Date</label>
+                <input type="date" id="resDate" name="resDate" required />
+              </div>
+              <div class="form-group">
+                <label for="resGuests">Guests</label>
+                <select id="resGuests" name="resGuests">
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4" selected>4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                  <option value="7">7 Guests</option>
+                  <option value="8">8 Guests</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="resSeating">Seating</label>
+                <select id="resSeating" name="resSeating">
+                  <option value="Main Dining Room">Main Dining</option>
+                  <option value="Hearth Counter">Hearth Counter</option>
+                  <option value="Private Alcove">Private Alcove</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <span class="field-label">Preferred Time</span>
+              <div class="time-slots" id="timeSlots" role="radiogroup" aria-label="Preferred seating time">
+                <button type="button" class="slot-btn" data-time="12:30 PM">12:30 PM</button>
+                <button type="button" class="slot-btn" data-time="1:45 PM">1:45 PM</button>
+                <button type="button" class="slot-btn" data-time="7:00 PM">7:00 PM</button>
+                <button type="button" class="slot-btn active" data-time="8:15 PM">8:15 PM</button>
+                <button type="button" class="slot-btn" data-time="9:30 PM">9:30 PM</button>
+                <button type="button" class="slot-btn" data-time="10:15 PM">10:15 PM</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="resNotes">Special Requests <span class="opt">(Optional)</span></label>
+              <textarea id="resNotes" name="resNotes" rows="2" placeholder="Anniversary, allergies, or preferred dish..."></textarea>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-gold btn-block">Confirm Reservation</button>
+            </div>
+          </form>
+
+          <!-- Instant Confirmation State -->
+          <div class="reserve-confirmation" id="reserveConfirmation" hidden aria-live="polite">
+            <div class="confirm-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <p class="eyebrow">Table Requested</p>
+            <h3 class="confirm-title">We look forward to hosting you.</h3>
+            <p class="confirm-code">Reference <strong id="confirmRef">ZE-4821</strong></p>
+            <div class="confirm-summary" id="confirmSummary"></div>
+            <div class="confirm-actions">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-block" id="confirmWhatsappBtn">
+                Send Confirmation on WhatsApp
+              </a>
+              <button type="button" class="btn btn-gold-outline btn-block" id="newBookingBtn">
+                Make Another Booking
+              </button>
+            </div>
+            <p class="confirm-note">Preview mode: no real booking is charged or transmitted.</p>
+          </div>
+        </div>
+
+        <!-- Hours & Interactive Location Map -->
+        <div class="info-column reveal reveal-delay-1">
+          <div class="hours-card">
+            <div class="hours-head">
+              <div>
+                <p class="eyebrow">Opening Hours</p>
+                <h3 class="info-title">Lunch &amp; Dinner Service</h3>
+              </div>
+              <span class="status-badge" id="openStatus">Checking...</span>
+            </div>
+
+            <ul class="hours-list">
+              <li>
+                <span>Tuesday &ndash; Friday</span>
+                <span>12:30 &ndash; 3:30 PM &nbsp;|&nbsp; 7:00 &ndash; 11:30 PM</span>
+              </li>
+              <li>
+                <span>Saturday &amp; Sunday</span>
+                <span>12:00 &ndash; 4:00 PM &nbsp;|&nbsp; 6:30 &ndash; 11:45 PM</span>
+              </li>
+              <li class="is-closed">
+                <span>Monday</span>
+                <span>Closed for Hearth Prep</span>
+              </li>
+            </ul>
+
+            <div class="contact-strip">
+              <div>
+                <span class="contact-label">Address</span>
+                <p>18 Rope Walk Lane, Kala Ghoda,<br />Fort, Mumbai 400001</p>
+              </div>
+              <div>
+                <span class="contact-label">Direct Line</span>
+                <p>
+                  <a href="tel:+919820012345">+91 98200 12345</a><br />
+                  <a href="mailto:hello@zafranember.example">hello@zafranember.example</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Styled Interactive Map Card -->
+          <div class="map-card">
+            <div class="map-frame-wrap">
+              <!-- OpenStreetMap embed tinted smoothly to match dark brown & gold theme -->
+              <iframe
+                title="Map showing Zafran & Ember location in Kala Ghoda, Mumbai"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=72.8280%2C18.9235%2C72.8365%2C18.9305&amp;layer=mapnik&amp;marker=18.9270%2C72.8322"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="map-iframe"
+              ></iframe>
+              <div class="map-overlay-pin" aria-hidden="true">
+                <span class="pin-core"></span>
+                <span class="pin-ring"></span>
+              </div>
+              <div class="map-card-footer">
+                <div>
+                  <strong>Kala Ghoda, Fort</strong>
+                  <span>Valet parking available from 6:30 PM</span>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Kala+Ghoda+Fort+Mumbai+400001"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-gold-outline btn-sm"
+                >
+                  Directions
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <p class="footer-wordmark">Zafran &amp; Ember</p>
+          <p class="footer-tagline">Contemporary wood-fired dining rooted in Indian heritage.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="#story">Our Philosophy</a>
+            <a href="#specials">Chef's Specials</a>
+            <a href="#menu">Evening Menu</a>
+            <a href="#gallery">Photo Gallery</a>
+          </div>
+          <div class="footer-col">
+            <h4>Visit</h4>
+            <a href="#reserve">Reserve a Table</a>
+            <a href="#visit">Opening Hours</a>
+            <a href="https://wa.me/919820012345?text=Hello%20Zafran%20%26%20Ember%2C%20I%20would%20like%20to%20enquire%20about%20a%20table." target="_blank" rel="noopener noreferrer">WhatsApp Concierge</a>
+            <a href="tel:+919820012345">+91 98200 12345</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> Zafran &amp; Ember. Sample brand name, menu, prices, hours &amp; location created for client preview.</p>
+        <a href="#hero" class="back-to-top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close gallery viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="" />
+        <figcaption>
+          <span id="lightboxCaption"></span>
+          <span id="lightboxCounter" class="lightbox-counter"></span>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a
+    href="https://wa.me/919820012345?text=Hello%20Zafran%20%26%20Ember%2C%20I%20would%20like%20to%20book%20a%20table."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-fab"
+    aria-label="Chat with Zafran & Ember on WhatsApp"
+    id="whatsappFab"
+  >
+    <span class="wa-label">Book via WhatsApp</span>
+    <span class="wa-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.94.56 3.74 1.52 5.27L2 22l4.93-1.56a9.9 9.9 0 0 0 5.11 1.41c5.49 0 9.95-4.46 9.95-9.95C21.99 6.46 17.53 2 12.04 2zm0 18.08c-1.66 0-3.22-.49-4.53-1.33l-.32-.2-2.92.92.95-2.85-.21-.33a8.13 8.13 0 0 1-1.26-4.34c0-4.51 3.67-8.18 8.29-8.18 4.51 0 8.18 3.67 8.18 8.18 0 4.52-3.67 8.13-8.18 8.13zm4.49-6.11c-.25-.12-1.46-.72-1.68-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.77.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.06 0 1.21.88 2.38 1.01 2.55.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.11-.22-.17-.47-.29z" />
+      </svg>
+    </span>
+  </a>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

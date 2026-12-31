@@ -729,7 +729,51 @@
       </svg>
     </span>
   </a>
+<script>
+(()=>{
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let t;while(t=w.nextNode())t.nodeValue=t.nodeValue.replace(/Zafran\s*&\s*Ember/gi,'Spice Route Kitchen');
+document.title='Spice Route Kitchen';
 
+// naam, daam, 1 = bhaap
+const M={
+'South Indian':[['Idli Sambar',120,1],['Masala Dosa',180,1],['Medu Vada',130,1],['Uttapam',170,1],['Filter Coffee',80,1]],
+'North Indian':[['Chole Bhature',220,1],['Butter Chicken',420,1],['Paneer Butter Masala',340,1],['Dal Makhani',290,1],['Kadhai Paneer',330,1]],
+'Biryani & Rice':[['Chicken Biryani',360,1],['Mutton Biryani',460,1],['Veg Biryani',280,1],['Mutton Rice',420,1],['Jeera Rice',180,1]],
+'Desserts & Drinks':[['Gulab Jamun',120],['Rasmalai',150],['Sweet Lassi',110],['Masala Chaas',80]]};
+
+const s=document.createElement('section');
+s.className='sr';
+s.innerHTML=`<style>
+.sr{background:#15100c;color:#f6eddc;padding:48px 0;font-family:Georgia,serif;text-align:center}
+.sr h2{color:#d9b26a;font-size:32px;margin:0}
+.sr h3{margin:30px 0 8px;font-size:20px;letter-spacing:1px}
+.sr .row{display:flex;overflow-x:auto;scrollbar-width:none}
+.sr .c{flex:0 0 200px;margin-left:14px;padding:10px 14px 22px;border:1px solid #d9b26a66;border-radius:18px;background:linear-gradient(160deg,#35251a,#1d140e)}
+.sr .v{height:46px;display:flex;justify-content:center;gap:12px}
+.sr .v i{width:5px;height:30px;margin-top:14px;border-radius:9px;background:#fff;filter:blur(4px);opacity:0;animation:srs 2.4s infinite}
+.sr .v i:nth-child(2){animation-delay:.8s}
+.sr .v i:nth-child(3){animation-delay:1.6s}
+.sr b{display:block;min-height:48px;font-size:19px;font-weight:400;animation:srz 4s ease-in-out infinite alternate}
+.sr span{color:#d9b26a;font-size:18px}
+@keyframes srs{40%{opacity:.6}to{opacity:0;transform:translateY(-22px) scaleX(1.8)}}
+@keyframes srz{from{transform:scale(1.15)}to{transform:scale(.95)}}
+</style><h2>Our Menu</h2>`+
+Object.entries(M).map(([k,v])=>`<h3>${k}</h3><div class="row">${[...v,...v].map(d=>`<div class="c"><div class="v">${d[2]?'<i></i><i></i><i></i>':''}</div><b>${d[0]}</b><span>₹${d[1]}</span></div>`).join('')}</div>`).join('');
+const f=document.querySelector('footer');
+f?f.before(s):document.body.append(s);
+
+s.querySelectorAll('.row').forEach(r=>{
+ let x=0,hold=false;
+ r.ontouchstart=()=>hold=true;
+ r.ontouchend=r.ontouchcancel=()=>setTimeout(()=>{x=r.scrollLeft;hold=false},1500);
+ (function go(){
+  if(!hold){x+=.4;if(x>=r.scrollWidth/2)x=0;r.scrollLeft=x}
+  requestAnimationFrame(go);
+ })();
+});
+})();
+</script>
   <script src="script.js" defer></script>
 </body>
 </html>

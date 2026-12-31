@@ -728,7 +728,60 @@
         <path d="M12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.94.56 3.74 1.52 5.27L2 22l4.93-1.56a9.9 9.9 0 0 0 5.11 1.41c5.49 0 9.95-4.46 9.95-9.95C21.99 6.46 17.53 2 12.04 2zm0 18.08c-1.66 0-3.22-.49-4.53-1.33l-.32-.2-2.92.92.95-2.85-.21-.33a8.13 8.13 0 0 1-1.26-4.34c0-4.51 3.67-8.18 8.29-8.18 4.51 0 8.18 3.67 8.18 8.18 0 4.52-3.67 8.13-8.18 8.13zm4.49-6.11c-.25-.12-1.46-.72-1.68-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.77.96-.14.17-.29.19-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.06 0 1.21.88 2.38 1.01 2.55.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.14-1.17-.06-.11-.22-.17-.47-.29z" />
       </svg>
     </span>
-  </a>
+  </a><script>
+(()=>{
+document.querySelectorAll('section.sr,section.sx').forEach(e=>e.remove());
+// card ka naam, Wikipedia page, daam, 1 = bhaap
+const M={
+'Royal Biryani':[['Chicken Biryani','Biryani',360,1],['Hyderabadi Biryani','Hyderabadi_biryani',420,1]],
+'South Indian':[['Idli Sambar','Idli',120,1],['Masala Dosa','Masala_dosa',180,1],['Medu Vada','Medu_vada',130,1]],
+'North Indian':[['Chole Bhature','Chole_bhature',220,1],['Butter Chicken','Butter_chicken',420,1],['Dal Makhani','Dal_makhani',290,1],['Shahi Paneer','Shahi_paneer',340,1]],
+'Western':[['Pizza','Pizza',350,1],['Burger','Hamburger',220],['Pasta','Pasta',300,1],['French Fries','French_fries',160,1]],
+'Sweets & Drinks':[['Gulab Jamun','Gulab_jamun',120],['Rasmalai','Ras_malai',150],['Sweet Lassi','Lassi',110],['Brownie','Chocolate_brownie',190]]};
+
+const s=document.createElement('section');
+s.className='sx';
+s.innerHTML=`<style>
+.sx{font-family:Georgia,serif;text-align:center}
+.sx h2{margin:0;padding:36px 0 14px;background:#fff6e8;color:#8a3b12;font-size:34px}
+.sx .g{padding:22px 0;background:#fff6e8;color:#3a2012}
+.sx .g:nth-of-type(even){background:#22140c;color:#fff1dc}
+.sx h3{margin:0 0 14px;font-size:24px}
+.sx .row{display:flex;overflow-x:auto;scrollbar-width:none}
+.sx .c{flex:0 0 230px;margin-left:16px;border-radius:22px;overflow:hidden;background:#fff;color:#3a2012;box-shadow:0 8px 20px #0004}
+.sx .p{position:relative;height:200px;overflow:hidden;background:#e8c48d}
+.sx img{width:100%;height:100%;object-fit:cover;animation:sxz 5s ease-in-out infinite alternate}
+.sx .p i{position:absolute;bottom:55px;left:30%;width:22px;height:80px;border-radius:50%;background:#fff;filter:blur(9px);opacity:0;animation:sxs 2.7s linear infinite}
+.sx .p i:nth-of-type(2){left:47%;animation-delay:.9s}
+.sx .p i:nth-of-type(3){left:63%;animation-delay:1.8s}
+.sx b{display:block;padding:14px 8px 4px;font-size:20px}
+.sx span{display:block;padding-bottom:14px;color:#c2571a;font-size:19px}
+.sx small{display:block;padding:10px;background:#22140c;color:#fff1dc}
+@keyframes sxz{to{transform:scale(1.22)}}
+@keyframes sxs{30%{opacity:.85}to{opacity:0;transform:translateY(-120px) scaleX(2)}}
+</style><h2>Our Special Menu</h2>`+
+Object.entries(M).map(([k,v])=>`<div class="g"><h3>${k}</h3><div class="row">${[...v,...v].map(d=>`<div class="c"><div class="p"><a href="https://en.wikipedia.org/wiki/${d[1]}" target="_blank"><img data-w="${d[1]}" alt="${d[0]}"></a>${d[3]?'<i></i><i></i><i></i>':''}</div><b>${d[0]}</b><span>₹${d[2]}</span></div>`).join('')}</div></div>`).join('')+'<small>Photos: Wikipedia / Wikimedia Commons (tap photo for credit)</small>';
+const f=document.querySelector('footer');
+f?f.before(s):document.body.append(s);
+
+Object.values(M).flat().forEach(async d=>{
+ try{
+  const j=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+d[1])).json();
+  s.querySelectorAll(`img[data-w="${d[1]}"]`).forEach(i=>i.src=j.thumbnail.source);
+ }catch(e){}
+});
+
+s.querySelectorAll('.row').forEach(r=>{
+ let x=0,hold=false;
+ r.ontouchstart=()=>hold=true;
+ r.ontouchend=r.ontouchcancel=()=>setTimeout(()=>{x=r.scrollLeft;hold=false},1500);
+ (function go(){
+  if(!hold){x+=.5;if(x>=r.scrollWidth/2)x=0;r.scrollLeft=x}
+  requestAnimationFrame(go);
+ })();
+});
+})();
+  </script>
 <script>
 (()=>{
 const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);

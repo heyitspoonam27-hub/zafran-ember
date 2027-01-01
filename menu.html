@@ -174,4 +174,35 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes kz{to{transform:scale(1.14)}}
 </style>`);
 })();
+</script><script>
+(()=>{
+let tries=0;
+const t=setInterval(()=>{
+ if(!document.querySelector('.k1')){
+  if(++tries>120)clearInterval(t);
+  return;
+ }
+ clearInterval(t);
+ document.querySelectorAll('.c').forEach(c=>{
+  if(!c.querySelector('img'))c.remove();
+ });
+ document.querySelectorAll('main section').forEach(s=>{
+  if(s.querySelector('.c'))return;
+  document.querySelector(`nav a[href="#${s.id}"]`)?.remove();
+  s.remove();
+ });
+ document.head.insertAdjacentHTML('beforeend',`<style>
+body{background:radial-gradient(circle at top,#5a3a1a,#2a180b 55%,#1a0e06)!important;color:#f8e7c2!important}
+h1,h2{color:#f2c866!important;letter-spacing:1px}
+p,footer{color:#e8cf9a!important}
+nav{background:#22130af2!important;border-block:1px solid #c9982f}
+nav a{background:linear-gradient(90deg,#a87422,#e3bb5e)!important;color:#2a180b!important}
+.c{background:linear-gradient(150deg,#4a2d16,#26160a)!important;color:#fbecc8!important;border:1px solid #d9ad52!important;box-shadow:0 14px 28px #0009!important;animation:none!important;padding:10px 8px 16px!important}
+.c em{background:linear-gradient(90deg,#c9982f,#f1d283)!important;color:#2a180b!important}
+.k3 figure{border-color:#e3bb5e!important;background:#26160a!important;box-shadow:0 20px 35px #000a}
+.k3 figcaption{background:#26160af0!important;color:#f8dfa0}
+.order{background:linear-gradient(90deg,#b8842a,#efcd75)!important;color:#2a180b!important}
+</style>`);
+},500);
+})();
 </script>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spice Route Kitchen Menu</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;color:#3b2412;text-align:center;overflow-x:hidden;background:radial-gradient(circle at top,#fffdf7,#f7e8c8 60%,#eed9ae)}
+h1{padding:28px 12px 0;font-size:36px;color:#8a5a12}
+p{color:#3f7a3a;margin-top:6px}
+.stage{height:330px;perspective:900px;position:relative}
+.ring{position:absolute;left:50%;top:50px;width:160px;height:210px;margin-left:-80px;transform-style:preserve-3d;animation:spin 30s linear infinite}
+.face{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#fff;border:3px solid #c9982f;box-shadow:0 18px 30px #6b441040;transform:rotateY(calc(var(--i)*45deg)) translateZ(230px)}
+.face img{width:100%;height:160px;object-fit:cover;animation:zoom 6s ease-in-out infinite alternate}
+.face b{display:block;position:relative;background:#fff;padding:12px 4px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px;position:sticky;top:0;background:#fff8e8ee;z-index:5}
+nav a{white-space:nowrap;padding:9px 16px;border-radius:99px;background:#8a5a12;color:#fff;text-decoration:none}
+h2{padding:30px 10px 14px;color:#8a5a12;font-size:27px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 14px;perspective:800px}
+.c{padding:18px 8px;border-radius:20px;background:linear-gradient(145deg,#fff,#fbefd6);border:1px solid #d9b26a;box-shadow:6px 12px 20px #6b441030;animation:float 5s ease-in-out infinite alternate}
+.c:nth-child(even){animation-delay:-2.5s}
+.c i{display:block;font-size:46px;font-style:normal;filter:drop-shadow(0 8px 5px #0003)}
+.c b{display:block;margin-top:8px;font-weight:400;font-size:17px}
+.order{position:fixed;right:14px;bottom:18px;background:#1f9d55;color:#fff;padding:14px 20px;border-radius:99px;text-decoration:none;z-index:9}
+footer{padding:30px 14px 90px;font-size:13px}
+@keyframes spin{to{transform:rotateY(-360deg)}}
+@keyframes zoom{to{transform:scale(1.2)}}
+@keyframes float{from{transform:rotateY(-9deg) translateY(0) scale(1)}to{transform:rotateY(9deg) translateY(-7px) scale(.95)}}
+</style></head><body>
+<h1>Spice Route Kitchen</h1><p>🌿 Fresh • Hot • Made with love</p>
+<div class="stage"><div class="ring"></div></div>
+<nav></nav><main></main>
+<a class="order" href="https://wa.me/?text=Hello%2C%20I%20want%20to%20order">Order on WhatsApp</a>
+<footer>Photos: Wikipedia / Wikimedia Commons (tap photo for credit)</footer>
+<script>
+const M=[
+['Indian Sweets','🍮','Gulab Jamun,Kala Jamun,Rasmalai,Rasgulla,Rajbhog,Kaju Katli,Kaju Roll,Badam Katli,Milk Cake,Kalakand,Motichoor Ladoo,Besan Ladoo,Boondi Ladoo,Coconut Ladoo,Soan Papdi,Mysore Pak,Ghewar,Balushahi,Jalebi,Imarti,Rabri,Shahi Tukda,Gajar Ka Halwa,Moong Dal Halwa,Suji Halwa,Badam Halwa,Malpua,Kheer,Phirni,Shrikhand,Basundi,Cham Cham,Sandesh,Peda,Malai Peda,Mathura Peda,Gujiya,Modak,Chhena Poda,Mishti Doi'],
+['Cakes & Desserts','🍰','Chocolate Cake,Black Forest Cake,White Forest Cake,Red Velvet Cake,Pineapple Cake,Butterscotch Cake,Vanilla Cake,Chocolate Pastry,Strawberry Pastry,Brownie,Cheesecake,Tiramisu,Chocolate Lava Cake,Donuts,Muffins,Waffles,Pancakes'],
+['Ice Cream','🍨','Vanilla Ice Cream,Chocolate Ice Cream,Strawberry Ice Cream,Mango Ice Cream,Butterscotch Ice Cream,Kulfi,Malai Kulfi,Kesar Pista Kulfi,Falooda'],
+['North Indian','🍛','Dal Makhani,Dal Tadka,Dal Fry,Shahi Paneer,Kadai Paneer,Paneer Butter Masala,Palak Paneer,Matar Paneer,Malai Kofta,Mix Veg,Navratan Korma,Dum Aloo,Aloo Gobi,Aloo Matar,Baingan Bharta,Sarson Ka Saag,Chole Bhature,Chole Kulche,Rajma Chawal,Kadhi Chawal,Paneer Tikka,Hara Bhara Kabab,Veg Seekh Kabab,Mushroom Masala,Veg Kolhapuri'],
+['Rice & Veg Biryani','🍚','Veg Biryani,Paneer Biryani,Hyderabadi Veg Biryani,Jeera Rice,Steamed Rice,Veg Pulao,Kashmiri Pulao,Peas Pulao,Lemon Rice,Curd Rice,Tamarind Rice'],
+['South Indian','🥞','Plain Dosa,Masala Dosa,Mysore Masala Dosa,Rava Dosa,Paper Dosa,Onion Dosa,Cheese Dosa,Idli,Rava Idli,Mini Idli,Medu Vada,Sambar Vada,Uttapam,Onion Uttapam,Appam,Puttu,Pongal,Sambar,Rasam,Coconut Chutney,Tomato Chutney'],
+['Chaat & Snacks','🥟','Pani Puri,Golgappa,Dahi Puri,Sev Puri,Bhel Puri,Aloo Tikki,Papdi Chaat,Raj Kachori,Dahi Bhalla,Samosa,Bread Pakora,Paneer Pakora,Onion Pakora,Kachori,Pyaaz Kachori,Dal Kachori,Pav Bhaji,Vada Pav,Dabeli,Misal Pav,Dhokla,Khandvi,Fafda,Thepla,Poha,Upma,Sabudana Khichdi'],
+['Chinese & Momos','🍜','Momos,Veg Momos,Paneer Momos,Fried Momos,Spring Rolls,Veg Manchurian,Gobi Manchurian,Chilli Paneer,Chilli Mushroom,Hakka Noodles,Schezwan Noodles,Chowmein,Veg Fried Rice,Schezwan Fried Rice,Chilli Potato,Honey Chilli Potato'],
+['Western','🍕','Margherita Pizza,Farmhouse Pizza,Paneer Tikka Pizza,Cheese Burst Pizza,Veg Burger,Cheese Burger,Paneer Burger,Aloo Tikki Burger,French Fries,Peri Peri Fries,White Sauce Pasta,Red Sauce Pasta,Pink Sauce Pasta,Mac and Cheese,Veg Sandwich,Grilled Sandwich,Club Sandwich,Garlic Bread,Veg Roll,Paneer Roll,Chicken Roll'],
+['Non-Veg','🍗','Chicken Biryani,Mutton Biryani,Lucknowi Biryani,Hyderabadi Biryani,Chicken Dum Biryani,Mutton Dum Biryani,Butter Chicken,Chicken Curry,Chicken Tikka Masala,Kadai Chicken,Chicken Korma,Chicken Handi,Chicken Do Pyaza,Tandoori Chicken,Chicken Lollipop,Chicken Seekh Kabab,Mutton Rogan Josh,Mutton Korma,Mutton Curry,Fish Curry,Fish Fry,Fish Tikka,Prawn Masala,Egg Curry,Egg Biryani,Egg Bhurji'],
+['Regional Specials','🥘','Dal Baati Churma,Gatte Ki Sabzi,Ker Sangri,Litti Chokha,Sattu Paratha,Amritsari Kulcha,Bengali Macher Jhol,Kashmiri Dum Aloo,Goan Fish Curry,Kerala Appam,Kerala Vegetable Stew,Andhra Pesarattu,Bisi Bele Bath'],
+['Soups','🍲','Tomato Soup,Sweet Corn Soup,Hot and Sour Soup,Manchow Soup,Mushroom Soup,Veg Clear Soup,Lemon Coriander Soup'],
+['Tea & Coffee','☕','Masala Chai,Adrak Chai,Elaichi Chai,Green Tea,Black Tea,Lemon Tea,Kashmiri Kahwa,Filter Coffee,Cappuccino,Espresso,Latte,Mocha,Americano,Hot Chocolate'],
+['Shakes & Smoothies','🥤','Badam Milk,Kesar Milk,Rose Milk,Cold Coffee,Chocolate Cold Coffee,Vanilla Milkshake,Chocolate Milkshake,Strawberry Milkshake,Mango Milkshake,Oreo Shake,KitKat Shake,Banana Shake,Butterscotch Shake,Dry Fruit Shake,Mango Smoothie,Strawberry Smoothie,Mixed Berry Smoothie'],
+['Mocktails','🍹','Virgin Mojito,Blue Lagoon,Blue Mojito,Green Apple Mojito,Strawberry Mojito,Watermelon Mojito,Mint Mojito,Fruit Punch,Peach Iced Tea,Lemon Iced Tea,Sunrise Mocktail,Rainbow Mocktail,Kiwi Cooler,Berry Blast'],
+['Fresh Juices','🍊','Fresh Orange Juice,Mosambi Juice,Apple Juice,Pineapple Juice,Watermelon Juice,Pomegranate Juice,Grape Juice,Mango Juice,Sugarcane Juice,Coconut Water,Carrot Juice,Beetroot Juice,Amla Juice,Mixed Fruit Juice'],
+['Lassi & Sharbat','🥛','Sweet Lassi,Salted Lassi,Mango Lassi,Rose Lassi,Kesar Lassi,Masala Chaas,Jaljeera,Aam Panna,Shikanji,Nimbu Pani,Sattu Sharbat,Bel Sharbat,Thandai,Rose Sharbat,Kokum Sharbat'],
+['Thali & Combos','🍱','Dal Rice Combo,Chole Rice Combo,Rajma Rice Combo,Paneer Meal Combo,North Indian Thali,South Indian Thali,Punjabi Thali,Gujarati Thali,Rajasthani Thali,Bengali Thali,Jain Thali,Special Veg Thali,Deluxe Veg Thali,Family Dinner Combo,Biryani Combo,Dosa Combo,Burger Combo,Pizza Combo']];
+const $=s=>document.querySelector(s);
+$('nav').innerHTML=M.map((c,n)=>`<a href="#s${n}">${c[1]} ${c[0]}</a>`).join('');
+$('main').innerHTML=M.map((c,n)=>`<section id="s${n}" style="scroll-margin-top:60px"><h2>${c[0]}</h2><div class="grid">${c[2].split(',').map(d=>`<div class="c"><i>${c[1]}</i><b>${d}</b></div>`).join('')}</div></section>`).join('');
+[['Biryani','Biryani'],['Masala Dosa','Masala_dosa'],['Gulab Jamun','Gulab_jamun'],['Pizza','Pizza'],['Butter Chicken','Butter_chicken'],['Rasmalai','Ras_malai'],['Chole Bhature','Chole_bhature'],['Idli','Idli']].forEach(async([name,page],i)=>{
+ const d=document.createElement('div');d.className='face';d.style.setProperty('--i',i);
+ d.innerHTML=`<a href="https://en.wikipedia.org/wiki/${page}"><img alt="${name}"></a><b>${name}</b>`;
+ $('.ring').append(d);
+ try{const j=await(await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+page)).json();d.querySelector('img').src=j.thumbnail.source}catch(e){}
+});
+</script></body></html><script>
+const P=[
+'90,100,140,80,110,250,260,280,160,170,120,120,110,110,100,140,220,100,90,100,130,150,140,160,90,200,120,110,120,130,140,110,120,100,120,130,110,120,150,90',
+'550,600,580,700,500,550,450,120,130,140,220,260,200,110,90,180,170',
+'90,100,90,110,110,60,80,100,150',
+'290,220,200,340,330,340,300,290,320,250,320,240,230,220,260,270,220,200,210,200,320,260,270,310,260',
+'280,300,320,180,140,220,260,210,170,160,170',
+'100,140,170,150,160,160,180,90,110,120,120,130,150,170,130,130,140,60,60,40,40',
+'60,60,90,90,80,80,100,120,110,50,70,140,90,60,70,80,160,60,80,120,100,130,120,90,80,80,110',
+'120,130,170,160,180,200,220,260,240,210,220,200,210,230,160,190',
+'250,350,380,420,150,180,190,130,120,160,280,270,290,300,120,160,220,150,160,190,220',
+'360,460,420,400,390,490,420,340,390,380,390,420,360,450,320,340,480,460,430,380,350,390,450,180,240,160',
+'320,240,280,200,140,130,380,270,420,220,260,180,170',
+'120,140,150,160,160,110,130',
+'40,50,50,80,60,60,90,80,150,120,170,180,140,160',
+'100,110,100,130,160,150,160,170,180,190,200,140,180,220,180,180,200',
+'160,180,170,170,180,180,160,190,150,150,180,200,170,190',
+'100,90,120,100,90,150,120,110,60,70,90,90,80,130',
+'110,90,130,120,140,60,60,70,60,50,80,80,120,80,90',
+'180,190,190,240,320,300,340,320,340,340,300,320,420,899,450,350,320,499'];
+document.querySelectorAll('main section').forEach((s,n)=>{
+ const p=P[n].split(',');
+ s.querySelectorAll('.c').forEach((c,i)=>c.insertAdjacentHTML('beforeend',`<em>₹${p[i]}</em>`));
+});
+document.head.insertAdjacentHTML('beforeend',`<style>
+.c em{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:99px;background:linear-gradient(90deg,#8a5a12,#c9982f);color:#fff;font-style:normal;font-size:17px}
+h2::after{content:'';display:block;width:70px;height:3px;margin:10px auto 0;background:#c9982f}
+</style>`);
+</script>

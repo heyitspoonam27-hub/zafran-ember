@@ -829,4 +829,13 @@ s.querySelectorAll('.row').forEach(r=>{
 </script>
   <script src="script.js" defer></script>
 </body>
-</html>
+</html><script>
+(()=>{
+document.querySelectorAll('section.sr').forEach(e=>e.remove());
+const a=document.createElement('a');
+a.href='menu.html';
+a.textContent='🍽️ Poora Menu dekhein';
+a.style.cssText='position:fixed;left:14px;bottom:20px;z-index:9999;padding:14px 22px;border-radius:99px;background:linear-gradient(90deg,#b8842a,#efcd75);color:#2a180b;font:bold 16px Georgia,serif;text-decoration:none;box-shadow:0 8px 20px #0008';
+document.body.append(a);
+})();
+  </script>

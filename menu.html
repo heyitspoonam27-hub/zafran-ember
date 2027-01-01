@@ -1,7 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spice Route Kitchen Menu</title>
+<title>Spice Route Kitchen Menu</title><style id="hide">body{visibility:hidden}html{background:#1a0e06}html::after{content:'Spice Route Kitchen • Loading menu...';position:fixed;top:45%;left:0;right:0;text-align:center;color:#f2c866;font:20px Georgia,serif}</style>
+<script>
+(()=>{
+const start=Date.now();
+const t=setInterval(()=>{
+ const cards=[...document.querySelectorAll('.c')];
+ const ready=document.querySelector('.k1')&&cards.every(c=>c.querySelector('img'));
+ if(ready||Date.now()-start>12000){
+  clearInterval(t);
+  document.getElementById('hide').remove();
+ }
+},100);
+})();
+</script>
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:Georgia,serif;color:#3b2412;text-align:center;overflow-x:hidden;background:radial-gradient(circle at top,#fffdf7,#f7e8c8 60%,#eed9ae)}

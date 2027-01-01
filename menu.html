@@ -88,4 +88,90 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .c em{display:inline-block;margin-top:10px;padding:5px 16px;border-radius:99px;background:linear-gradient(90deg,#8a5a12,#c9982f);color:#fff;font-style:normal;font-size:17px}
 h2::after{content:'';display:block;width:70px;height:3px;margin:10px auto 0;background:#c9982f}
 </style>`);
+</script><script>
+(async()=>{
+const D=`000200200421321532855a66654744845844210422522633Rose Falooda
+754431877765876ba8973975dcbcb8863531776876664322Fish Curry
+bb6ba8998988863b63b84975952a62b73c84432642742a54Paneer Tikka Pizza
+ddcddc655543ddcdcb332422ddb654ba8975b97432b97a74Chocolate Cake
+d86c95864953c98b84762972b86852852752a64853542742Dal Baati Churma
+cccdccab9a98a99a87975ba8a769868859a5baa988a88bbaFalooda
+952b74b75a77b84c83b73a63da7b85b73842743865976532Grilled Sandwich
+66536945522246816f48d67768805d04e14458647825b254Blue Lagoon
+a63853b97742b75b96dc9975c96ecbb98876c97b87765432Cheesecake
+655877987755865cb9a87644754b98543543643753321221Kesar Milk
+ebbeccfcdfddebbcba875fdd965976a88b98988987987a98Vanilla Ice Cream
+864a85853986974b87a75b97654a75c86876332864977887Strawberry Pastry
+dcdddddbcededccb99dbbededccb88ebcedd954a66b88c98Strawberry Milkshake
+532742b74952542532964a74433831942521753a53942521Butter Chicken
+baa988864864a99975963853866864b85975876865a85a88North Indian Thali
+853a76ca8965742731dc9b98653a85db9a87421975976753Rajma Chawal
+321963741421531b72e94962642741a62851322210643210Chole Bhature
+a76eb6db7cbab95eb4ccacddb94da4b82565986972a82342Medu Vada
+edcb94db7eeddb8783773b95a84d82edcb96dca986aa8a85Sambar Vada
+b98ba8b98db9986b84a72ca7652b84ca6875975764874b97Uttapam
+db9983b95ba7ba3ca6b74983b95c96da7a94cb9ba4b95a97Onion Uttapam
+753563752865663ba8851552553985851663432442441542Idli
+765652852665c95c83542975441c84d94852554441973432Masala Dosa
+593c94883ab7884b83b84482683b83a74494391662675291Veg Biryani
+972a85984883884da5c62842853d95c61a61652852c73b62Paneer Tikka
+b97b86b96a76975ca6c97986543752974754532432432432Special Veg Thali
+b96b74c53da9c71a64ba5c85c85941b83da6eddb97a74edcTandoori Chicken
+422532432422654a74963765644a75965543432321321421Fish Fry
+ddcdcbedceddda7c94c83ca7c95b73b72b74cbaa86b97aa7Chicken Biryani
+cc9eec994bb7aa7dcaa629748a5773a62983eee9a8aa9ccaGoan Fish Curry
+122543975554321974985865211874975753111321532322Farmhouse Pizza
+dbbea7e97edda64ea2d83d85732641962d85965932b54ebbCheese Burger
+fffffeffdfffffffe9fc1ffffecfa2fd4fffffefebfecfffMango Smoothie
+eeeddb9a49969a7cc9bb79a9451984995aaadb8a84974976Virgin Mojito
+eecdc9abb762cb79a99bb664ba88aa69a455a728878aaa85Blue Mojito
+c95962a86b74b94a96963752b84b95c83963c96974741a63Gujarati Thali
+bbba97a86aaa864ba4973765874ca3984986b82a91882864Rajasthani Thali
+ffffffedcffffffdbbb76cbad88b67843a87ebba88966baaStrawberry Ice Cream
+db7c92a96b95d91da3da4ca6dcada2da2b84ca9da8964663Mango Ice Cream
+eeebeeedbaec9ba6c96da5eb5abba97b97ccbabc57a57bbcKulfi
+520631753642532a72863954642972a83853753431753643Margherita Pizza
+a96a85973752a84a72a62973a86521521642975643642875Chicken Dum Biryani`.split('\n').map(l=>[l.slice(48),[...l.slice(0,48)].map(c=>parseInt(c,16)+.5)]);
+const files=await(await fetch('https://api.github.com/repos/heyitspoonam27-hub/zafran-ember/contents/')).json();
+const cv=document.createElement('canvas');cv.width=cv.height=64;
+const x=cv.getContext('2d',{willReadFrequently:true}),got={};
+await Promise.all(files.filter(f=>/\.(jpe?g|png)$/i.test(f.name)).map(f=>new Promise(done=>{
+ const im=new Image();
+ im.onerror=done;
+ im.onload=()=>{
+  x.drawImage(im,0,0,64,64);
+  const p=x.getImageData(0,0,64,64).data,sum=Array(48).fill(0);
+  for(let i=0;i<4096;i++){const b=(i>>10)*4+((i%64)>>4);for(let k=0;k<3;k++)sum[b*3+k]+=p[i*4+k]}
+  let best,min=9;
+  D.forEach(([n,q])=>{const d=q.reduce((a,v,i)=>a+Math.abs(sum[i]/4096-v),0)/48;if(d<min){min=d;best=n}});
+  if(min<1.1&&(!got[best]||min<got[best].d))got[best]={d:min,src:f.name};
+  done();
+ };
+ im.src=f.name;
+})));
+document.querySelectorAll('.stage,.x3,.y3').forEach(e=>e.remove());
+const L=Object.entries(got),nav=document.querySelector('nav');
+for(let r=0;r*15<L.length;r++){
+ const g=L.slice(r*15,r*15+15),z=Math.max(260,g.length*37),s=document.createElement('div');
+ s.className='k3';
+ s.innerHTML=`<div style="--z:${z}px;animation-direction:${r%2?'reverse':'normal'}">${g.map(([n,o],i)=>`<figure style="--a:${i*360/g.length}deg"><img src="${o.src}"><figcaption>${n}</figcaption></figure>`).join('')}</div>`;
+ nav.before(s);
+}
+document.querySelectorAll('.c').forEach(c=>{
+ const b=c.querySelector('b'),o=got[b.textContent];
+ if(!o)return;
+ while(c.firstElementChild!==b)c.firstElementChild.remove();
+ c.insertAdjacentHTML('afterbegin',`<div class="k1"><img loading="lazy" src="${o.src}"></div>`);
+});
+document.head.insertAdjacentHTML('beforeend',`<style>
+.k3{height:330px;perspective:1100px;overflow:hidden;position:relative}
+.k3>div{position:absolute;left:50%;top:30px;width:200px;height:260px;margin-left:-100px;transform-style:preserve-3d;animation:kr 50s linear infinite}
+.k3 figure{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:22px;border:4px solid #c9982f;background:#fffaf0;color:#3b2412;backface-visibility:hidden;transform:rotateY(var(--a)) translateZ(var(--z))}
+.k3 img,.k1 img{width:100%;height:100%;object-fit:cover;animation:kz 6s ease-in-out infinite alternate}
+.k3 figcaption{position:absolute;bottom:0;width:100%;padding:10px 4px;background:#fffaf0}
+.k1{height:140px;overflow:hidden;border-radius:16px}
+@keyframes kr{from{transform:translateZ(calc(-1 * var(--z))) rotateY(0)}to{transform:translateZ(calc(-1 * var(--z))) rotateY(-360deg)}}
+@keyframes kz{to{transform:scale(1.14)}}
+</style>`);
+})();
 </script>
